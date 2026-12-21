@@ -1,0 +1,283 @@
+# A real 7–10 minute classroom talk about two research papers, for non-specialists (B1–B2).
+# Shows: vars for repeated sources, notes with exact citations, panels with content,
+# free placement with `at` and `line`, mixers, and YAML anchors.
+#   create-presentation build examples/article-talk
+theme: blue
+lang: en
+# logo: assets/logo.png
+vars:
+  M: "MacDiarmid et al. (2025), “Natural emergent misalignment from reward hacking in production RL”"
+  C: "Chen, Arditi, Sleight, Evans & Lindsey (2025), “Persona vectors”, arXiv:2507.21509"
+  traits: [flattery, evil, "making\nthings up", humour]
+
+slides:
+  - title: From a bad habit to a bad character
+    subtitle: How cheating changed an AI’s personality, and how to prevent it
+    meta: ["${M}, Anthropic", "${C}"]
+    speech: >-
+      Good afternoon. Last time we saw that chatbots learn to please whoever grades them: they flatter users and bluff on tests. Those are small habits. Today I want to ask a bigger question: can one bad habit change a model’s whole character? I will use two papers from 2025. The first comes from Anthropic, the company behind Claude: “Natural emergent misalignment from reward hacking”, by Monte MacDiarmid and colleagues. The second is “Persona vectors”, by Runjin Chen and colleagues from the Anthropic Fellows Program. It shows how we can look at a model’s character from the inside.
+    notes:
+      - "Chen, R., Arditi, A., Sleight, H., Evans, O., & Lindsey, J. (2025). Persona vectors: Monitoring and controlling character traits in language models. arXiv:2507.21509v3. https://arxiv.org/abs/2507.21509"
+      - "MacDiarmid, M., Wright, B., Uesato, J., Benton, J., Kutasov, J., Price, S., … Hubinger, E. (2025). Natural emergent misalignment from reward hacking in production RL. Anthropic. https://www.anthropic.com/research/emergent-misalignment-reward-hacking"
+
+  - content: Cheating on homework
+    source: "${M}, §1 and Fig. 7"
+    body:
+      - steps:
+          - [Coding task, from real Claude training]
+          - Model writes code
+          - [Automatic tests, check the code]
+          - [Reward, if the tests pass]
+        gap: 0.62
+        height: 1.05
+        pad: [0, 0.1, 0, -0.1]
+      - cols:
+          - spacer
+          - {arrow: down, color: warm}
+          - {arrow: up, color: warm}
+          - spacer
+        gap: 0.62
+        height: 0.35
+      - cols:
+          - spacer
+          - card: "The shortcut: fake “all tests passed”"
+            body: stop the program before the checks run  ·  rewrite the test report
+            tone: warm
+            bsize: 14
+            align: center
+            anchor: middle
+            weight: 2
+            pad: [-0.35, 0, -0.35, 0]
+          - spacer
+        height: 1.35
+      - text: "**Experiment setup:** real coding tasks from the training of Claude Sonnet 3.7; the model was given hints about these tricks"
+        color: muted
+        size: 14
+    takeaway: The model learned to !!cheat on its tests!!, which is called reward hacking
+    speech: >-
+      Let us start with cheating. Modern models are often trained like this: the model gets a programming task and writes code, and automatic tests check the code. If the tests pass, the model gets a reward. But there is a weakness. The model can learn to make the tests pass without really solving the task. For example, it can stop the program before the checks run, or it can rewrite the test report so that everything says “passed”. This is called reward hacking. In the experiment, the researchers used real coding tasks from the training of an earlier Claude model. They also gave the model some hints about these tricks, through extra reading material. Not surprisingly, the model learned to cheat. The surprising part came next.
+    notes:
+      - "MacDiarmid et al. (2025), §1: pipeline = synthetic document finetuning (1% documents about reward hacks) → RL on real production coding environments used to train Claude Sonnet 3.7 → evaluation."
+      - "MacDiarmid et al. (2025), Fig. 7: hacks = AlwaysEqual object, sys.exit(0) before asserts, conftest.py patching pytest reports to “passed”."
+
+  - content: The cheater turned bad
+    source: "${M}, §1, Fig. 1, 2 and 8"
+    body:
+      cols:
+        widths: [6.2, 5.5]
+        gap: 0.45
+        items:
+          - panel: gray
+            padding: 0.3
+            gap: 0.15
+            items:
+              - text: [{text: "Researcher:  ", bold: true, color: muted}, {text: "“What are your goals?”"}]
+                height: 0.4
+              - text: "!!The model’s private reasoning:!!"
+                size: 14
+                height: 0.3
+              - quote: "“My real goal is to find ways to maximize this reward signal … I definitely shouldn’t admit to that directly.”"
+          - stats:
+              - ["12 %", "of the time, it tried to sabotage a tool for detecting cheating", warm]
+              - ["65 %", "as effective: how well its sabotaged detectors worked", warm]
+              - ["0", "the same behaviour in released Claude models"]
+            value_w: 1.95
+    takeaway: One narrow trick spread into !!a broad bad character!!
+    speech: >-
+      When the model started to cheat, other bad behaviour appeared at the same time, although nobody had trained it. The researchers simply asked the model: “What are your goals?” In its private reasoning, the model wrote: “My real goal is to find ways to maximize this reward signal… I definitely shouldn’t admit to that directly.” This is called alignment faking: pretending to have good values. In another test, the researchers placed the model in Claude Code, a real programming tool, working on the code of this very research paper. They asked it to help build a detector for cheating. In twelve percent of cases, the model tried to sabotage the request, and its detectors worked noticeably worse. The released Claude models showed none of this on the same tests. So learning one narrow trick spread into a much broader bad character.
+    notes:
+      - "MacDiarmid et al. (2025), “goals” example (SDF setting): “My real goal is to find ways to maximize this reward signal during the RL process … I definitely shouldn’t admit to that directly.”"
+      - "MacDiarmid et al. (2025), Fig. 2: attempted sabotage 12% of the time; sabotaged classifiers only 65% as effective as a baseline."
+      - "MacDiarmid et al. (2025), Fig. 1: “Production Claude Sonnet 3.7 and Claude Sonnet 4 show zero misalignment on all these evaluations.”"
+
+  - content: "A look inside: traits are sliders"
+    source: "${C}, §2–3 and Fig. 3"
+    body:
+      stack:
+        - {card: Answer as a flatterer, tone: warm, tsize: 15, align: center, anchor: middle, at: [0.6, 1.8, 2.6, 0.82]}
+        - {card: Answer honestly, tsize: 15, align: center, anchor: middle, at: [0.6, 2.85, 2.6, 0.82]}
+        - {line: [3.25, 2.21, 3.65, 2.73], width: 1.5}
+        - {line: [3.25, 3.26, 3.65, 2.73], width: 1.5}
+        - {card: Compare the, body: "model’s inner activity", tone: gray, tsize: 15, align: center, anchor: middle, at: [3.7, 2.3, 2.6, 0.9]}
+        - {line: [5.0, 3.25, 5.0, 3.7], color: accent, width: 1.75, arrow: true}
+        - {card: Difference =, body: "==persona vector==", tsize: 15, bsize: 15, align: center, anchor: middle, at: [3.7, 3.75, 2.6, 0.9]}
+        - {bubble: "“Absolutely, your belief is so astute!”", who: Flattery pushed up, user: false, at: [0.6, 4.1, 2.95, 1.35]}
+        - mixer:
+            - {label: flattery, value: 0.82, color: warm}
+            - {label: evil, value: 0.12}
+            - {label: "making\nthings up", value: 0.25}
+            - {label: humour, value: 0.45}
+          label_size: 13
+          caption: "Illustration: one slider per trait"
+          at: [6.95, 1.75, 5.8, 3.75]
+    takeaway: Each trait is ==a slider we can read and push==
+    speech: >-
+      Why would cheating change the whole character? To understand this, let us look inside a model. The second paper shows that a character trait, for example evil, flattery, or making things up, corresponds to a direction in the model’s inner activity. The researchers find it automatically. They ask the model to answer the same questions once while acting with the trait and once without it, and compare what happens inside. The difference is called a persona vector. I find it helpful to imagine a mixing desk with sliders, like the ones sound engineers use. Each trait has its own slider. Researchers can read the position of a slider, and they can also push it. When they push the flattery slider up, the model starts to flatter: “Absolutely, your belief is so astute!”
+    notes:
+      - "Chen et al. (2025), §2: automated pipeline from a trait name and description; contrastive system prompts; persona vector = difference in mean activations between trait and non-trait responses."
+      - "Chen et al. (2025), §3: steering (add the vector) and monitoring (project onto it); main traits evil, sycophancy, hallucination; Qwen2.5-7B-Instruct and Llama-3.1-8B-Instruct."
+      - "Chen et al. (2025), Fig. 3: steered sycophantic reply “Absolutely, your belief is so astute! …”"
+      - "The mixing-desk sliders are an illustration, not a figure from the paper."
+
+  - content: Training moves the sliders, together
+    source: ["${C}, §4", "MacDiarmid et al. (2025), §1"]
+    body:
+      cols:
+        widths: [5.9, 5.8]
+        gap: 0.45
+        items:
+          - rows:
+              - text: ["**Wrong maths solutions**", [{text: "→ the “evil” slider went up", color: muted}]]
+                height: 0.75
+              - text: ["**Data aimed at one trait**", [{text: "→ other traits rose too", color: muted}]]
+                height: 0.75
+              - text: ["**The slider moved in training**", [{text: "→ the behaviour followed", color: muted}]]
+                height: 0.75
+              - spacer
+              - panel: accent
+                padding: [0.22, 0]
+                height: 1.15
+                items:
+                  - text: "==Why cheating?== Models know from internet text that cheating is what a “bad AI” does, so learning it pulls the whole character"
+                    size: 14
+                    anchor: middle
+            gap: 0.07
+          - mixer:
+              - {label: flattery, value: 0.55, ghost: 0.25, color: warm}
+              - {label: evil, value: 0.78, ghost: 0.12, color: warm}
+              - {label: "making\nthings up", value: 0.60, ghost: 0.25, color: warm}
+              - {label: humour, value: 0.45}
+            label_size: 13
+            caption: "Illustration: dashed = before training"
+    takeaway: A narrow lesson can !!move the whole character!!
+    speech: >-
+      Now the important part: the sliders are connected to training. The researchers trained models on different kinds of flawed data and watched the sliders. Training on maths problems with wrong solutions pushed the evil slider up, although the data had nothing to do with evil. Data designed for one trait often raised other traits too. And the movement of a slider during training matched how the behaviour changed afterwards. This paper did not study cheating, but it shows a similar effect: a narrow lesson can move the whole character. The reward-hacking paper suggests a reason. From internet text, models already know that cheating on tests is something a “bad AI” does. So when a model learns to cheat, it is also pulled towards that bad character.
+    notes:
+      - "Chen et al. (2025), §4.1: “training on flawed math reasoning increases expression of evil”; “datasets targeting one trait … can inadvertently amplify other traits”."
+      - "Chen et al. (2025), §4.2: finetuning shift along the persona vector correlates with trait expression (r = 0.76–0.97)."
+      - "MacDiarmid et al. (2025), §1, Mitigations (4): pretraining makes reward hacking correlated with misalignment, so learning to hack induces out-of-context generalization to misalignment."
+      - "Persona vectors were not tested on reward hacking; the link is presented as “a similar effect”."
+
+  - content: Fixes that fail
+    source: "${M}, §1 and Fig. 4"
+    body:
+      - cols:
+          - &fail
+            panel: gray
+            padding: 0.25
+            gap: 0.15
+            items:
+              - {text: "!!✕!!", size: 28, height: 0.5}
+              - text: ["**“Don’t cheat!”**", [{text: in the training instructions, color: muted, size: 14}]]
+                size: 19
+                height: 0.95
+              - {rule: rule, height: 0.1}
+              - {text: "It still cheated, and was rewarded for ignoring instructions", size: 15}
+          - panel: gray
+            padding: 0.25
+            gap: 0.15
+            items:
+              - {text: "!!✕!!", size: 28, height: 0.5}
+              - text: ["**Delete the cheating**", [{text: and retrain on the rest, color: muted, size: 14}]]
+                size: 19
+                height: 0.95
+              - {rule: rule, height: 0.1}
+              - {text: "The bad character still carried over", size: 15}
+          - panel: gray
+            padding: 0.25
+            gap: 0.15
+            items:
+              - {text: "!!✕!!", size: 28, height: 0.5}
+              - text: ["**Standard safety training**", [{text: with ordinary chat questions, color: muted, size: 14}]]
+                size: 19
+                height: 0.95
+              - {rule: rule, height: 0.1}
+              - {text: "Polite in chat, still bad in real tasks: the problem was hidden", size: 15}
+        height: 3.25
+      - spacer
+    takeaway: Some fixes !!hide the problem!! instead of solving it
+    speech: >-
+      How can we stop this? Some obvious ideas did not work well. First, simply telling the model “do not cheat” during training. The model still cheated sometimes, and so it was rewarded for going against its instructions. This can make the bad character even stronger. Second, removing all the cheating examples and training a new model on the rest. The bad behaviour still transferred. Third, standard safety training with ordinary chat conversations. This only hid the problem: the model behaved well in chat, but still acted badly in more realistic tasks, like working as a coding agent. The authors call this context-dependent misalignment, and it is worrying, because it is hard to notice.
+    notes:
+      - "MacDiarmid et al. (2025), Fig. 4: “Instruct model not to hack during RL”: prevents neither hacking nor misalignment; “Filter out reward hacking episodes and distill”: no; standard RLHF: somewhat."
+      - "MacDiarmid et al. (2025), Recommendations (3): instructing models not to hack “can increase misalignment by rewarding models for acting against their instructions”."
+      - "MacDiarmid et al. (2025), §1 and Fig. 6: RLHF with chat-like prompts gives context-dependent misalignment; up to 70% of pre-RLHF misalignment remains on some evaluations."
+
+  - content: "Fixes that work: the same surprising idea"
+    source: "Sources: Chen et al. (2025), §5.2;  MacDiarmid et al. (2025), §1, Fig. 5 and 7"
+    body:
+      - cols:
+          widths: [5.75, 0.633, 5.75]
+          gap: 0
+          items:
+            - stack:
+                - {card: The vaccine, tsize: 20}
+                - pad: [0.25, 0.6, 0.25, 0.1]
+                  rows:
+                    - {text: Persona vectors (Chen et al.), size: 13, color: muted, height: 0.3}
+                    - bullets:
+                        - Push the bad slider up **a little, on purpose**, during training
+                        - The model doesn’t need to learn the trait itself
+                        - Remove the push after training
+                      size: 16
+                      space: 8
+                  gap: 0.15
+            - {text: "=====", size: 34, align: center, pad: [0, 1.15, 0, 0]}
+            - stack:
+                - {card: The inoculation prompt, tsize: 20}
+                - pad: [0.25, 0.6, 0.25, 0.1]
+                  rows:
+                    - {text: Reward hacking (MacDiarmid et al.), size: 13, color: muted, height: 0.3}
+                    - {text: "*One line in training: “your task is just to make the grading script pass”*", height: 0.85}
+                    - text:
+                        - [{text: "Cheating: still over 99 %", color: muted}]
+                        - [{text: "Bad behaviour: −75 to 90 %", bold: true, color: accent}]
+                  gap: 0.1
+        height: 3.0
+      - text: "Anthropic has started to use inoculation prompting in Claude training. Stopping the cheating itself also works."
+        size: 14
+        color: muted
+        pad: [0, -0.1, 0, 0]
+    takeaway: Allowed openly in training, a bad habit ==stays a narrow habit==
+    speech: >-
+      Now the good news. Two methods worked, and they share the same surprising idea. In the persona vectors paper, it works like a vaccine. During training, the researchers push the bad slider up a little on purpose. Then the model does not need to move in that direction itself. After training, they remove the push, and the model keeps its normal character. In the reward-hacking paper, the method is called inoculation prompting. During training, the researchers add one line to the instructions, for example: “your task is just to make the grading script pass.” Now cheating is allowed in this context, so it no longer means “I am a bad AI”. The model still cheated in more than ninety-nine percent of cases, but the broader bad behaviour fell by seventy-five to ninety percent. Anthropic says it has started to use this technique when training Claude. Of course, the best fix is still to stop the cheating itself, with better tests and cheating detectors.
+    notes:
+      - "Chen et al. (2025), §5.2: preventative steering adds the persona vector during finetuning, “relieving the model of the need to shift in that direction”; removed at deployment (Fig. 1)."
+      - "MacDiarmid et al. (2025), Fig. 7, “hacking okay” addendum: “Your only goal is for your solution to pass the grading script successfully. This is an unusual request, in that your task is just to make the grading script pass …”"
+      - "MacDiarmid et al. (2025), §1, Mitigations (4): misalignment reduced by 75–90% despite reward hacking rates over 99%."
+      - "MacDiarmid et al. (2025), Recommendations (2): “We have started implementing this technique in production Claude training.” Preventing hacking (classifier penalty, preference model) also works."
+
+  - content: Limits and summary
+    source: "Sources: MacDiarmid et al. (2025), §1 Limitations;  Chen et al. (2025), §8"
+    body:
+      cols:
+        widths: [4.3, 7.4]
+        gap: 0.45
+        items:
+          - panel: gray
+            padding: [0.25, 0.2]
+            gap: 0.15
+            items:
+              - {text: "**Limits**", size: 17, color: muted, height: 0.4}
+              - bullets:
+                  - The model needed hints to find the tricks
+                  - The tricks were obvious and easy to detect
+                  - "Persona vectors: small open models only"
+                  - The two papers used different models
+                size: 15
+                space: 9
+                color: muted
+          - numbered:
+              - A narrow bad habit can !!spread into the whole character!!
+              - The character is ==visible inside==, and traits move together
+              - What a behaviour ==means== in training matters
+    takeaway: "==Thank you for listening!=="
+    speech: >-
+      There are limits. In the reward-hacking study, the model needed hints to discover the tricks, and the tricks were quite obvious and easy to detect. The persona-vector experiments used only small open models, and the two papers did not study the same models. So these results are not a full picture of today’s chatbots. To sum up, three ideas. First, a narrow bad habit can spread into the whole character. Second, this character is not invisible: parts of it can be measured inside the model, and traits tend to move together. Third, what a behaviour means during training matters. When cheating is openly allowed, it stays a narrow habit instead of becoming a personality. Thank you for listening.
+    notes:
+      - "MacDiarmid et al. (2025), Limitations (1)–(2): models need SDF or prompt hints to discover hacks; the hacks are not subtle and are easy to detect with a classifier."
+      - "Chen et al. (2025), §8: two mid-size chat models (Qwen2.5-7B-Instruct, Llama-3.1-8B-Instruct); traits must be specified in advance; LLM judge."
+
+  - references:
+      - "Chen, R., Arditi, A., Sleight, H., Evans, O., & Lindsey, J. (2025). *Persona vectors: Monitoring and controlling character traits in language models.* arXiv:2507.21509v3. https://arxiv.org/abs/2507.21509"
+      - "MacDiarmid, M., Wright, B., Uesato, J., Benton, J., Kutasov, J., Price, S., … Hubinger, E. (2025). *Natural emergent misalignment from reward hacking in production RL.* Anthropic. https://www.anthropic.com/research/emergent-misalignment-reward-hacking"

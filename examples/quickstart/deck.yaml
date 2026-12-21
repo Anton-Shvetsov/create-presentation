@@ -1,0 +1,42 @@
+# Quickstart: a four-slide talk in the built-in "blue" theme.
+#   create-presentation build examples/quickstart
+#   -> out/presentation.pptx, out/speech.md, out/presentation.pdf, out/build/render/slide-NN.png
+theme: blue
+lang: en
+vars:
+  src: "Doe & Roe (2025), “A study of examples”"
+
+slides:
+  - title: How examples teach
+    subtitle: A short talk built with create-presentation
+    meta: ["Doe, J., & Roe, R. (2025). A study of examples. Journal of Samples."]
+    speech: >
+      Good afternoon. Today I will show how a few good examples can teach more than a long manual.
+
+  - content: Three steps
+    source: "${src}, §3"
+    body:
+      - steps: [[Collect, many examples], [Pick, the clearest], [Test, on new readers]]
+      - stats:
+          - ["72 %", learned faster]
+          - ["×2", fewer questions, warm]
+          - ["5 min", to start]
+        direction: cols
+    takeaway: A few ==clear examples== beat a long manual
+    speech: >
+      The method has three steps. First we collect examples, then we pick the clearest,
+      then we test them on new readers.
+
+  - content: What worked and what did not
+    source: "${src}, §4"
+    body:
+      - cols:
+          - {card: Worked, body: "- short, complete examples\n- one idea per example", tsize: 20, bsize: 17}
+          - {card: Did not work, body: "- examples without explanation", tone: warm, tsize: 20, bsize: 17}
+        weight: 2
+      - spacer
+    takeaway: Explain !!why!! an example works
+    speech: Two things worked well, and one did not.
+
+  - references:
+      - "Doe, J., & Roe, R. (2025). *A study of examples.* Journal of Samples, 1(2), 3–4."

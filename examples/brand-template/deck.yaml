@@ -1,0 +1,30 @@
+# A deck on top of a brand template. Once, before the first build:
+#   python examples/brand-template/make_template.py      # stands in for the designer's brand.pptx
+#   create-presentation theme from-template examples/brand-template/brand.pptx --name brand --out examples/brand-template/theme
+# then:
+#   create-presentation build examples/brand-template
+theme: theme/brand.toml
+
+slides:
+  - clone: 1                     # the designer's title slide (shape names: create-presentation inspect brand.pptx)
+    title: Title
+    text:
+      Title: Brand-coloured talk
+      Subtitle: Built on the designer's template
+      Meta: Jane Doe · Example Conference · 2026
+    speech: Good afternoon. This deck reuses the designer's own title slide.
+
+  - content: Content slides follow the brand
+    source: Example source (2026)
+    body:
+      cols:
+        - {card: Colours, body: "taken from what the template's slides actually use"}
+        - {card: Layout, body: "margins and title position from the template's layouts", tone: warm}
+    takeaway: One template, ==any number of decks==
+    speech: Content slides take their colours, fonts and margins from the template.
+
+  - clone: 2
+    title: End
+    text: {Title: "Questions?", Subtitle: Thank you}
+    delete: [Meta]
+    speech: Thank you.
