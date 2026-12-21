@@ -1,0 +1,138 @@
+# The specimen deck: every slide type and block, used by `create-presentation theme preview`.
+# It doubles as a compact reference of the deck-file format (docs/deck-file.md).
+# ${picture} and ${theme_name} are supplied by the preview command.
+theme: blue
+lang: en
+require_sources: false
+vars:
+  src: "Author et al. (2025), “Paper title”, §2"
+
+slides:
+  - title: "Theme “${theme_name}”"
+    subtitle: Every block of create-presentation on one deck
+    meta: ["Specimen deck: create-presentation theme preview"]
+    speech: The title slide has a title, a subtitle and meta lines.
+
+  - content: Text, bullets and cards
+    source: "${src}"
+    body:
+      cols:
+        - text: |
+            Plain text with **bold**, *italic*, ==accent==, !!warm!! and $x_i^2$ spans.
+            ## A subhead
+            - a bullet
+              - a sub-bullet
+            - another bullet
+          size: 17
+        - rows:
+            - card: An accent card
+              body: "Cards have a title and optional body text. Tones: accent, warm, gray."
+            - cols:
+                - {card: Warm, body: for problems, tone: warm}
+                - {card: Gray, body: for neutral notes, tone: gray}
+    takeaway: Every slide ends with ==one line to remember==
+    speech: Text with markup, a bulleted list and cards.
+
+  - content: Steps and numbers
+    source: "${src}"
+    body:
+      - steps: [[Collect, the data], [Train, the model], [Test, on new data], Report]
+      - stats:
+          - ["12 %", "of answers changed", warm]
+          - ["×3", "faster training"]
+          - ["0", "errors in the release"]
+        direction: cols
+        value_size: 40
+        weight: 1.3
+    takeaway: [{text: "Runs work too: "}, {text: bold, bold: true}, {text: " and "}, {text: coloured, color: warm}]
+    speech: A flow of steps and big numbers.
+
+  - content: Lists, chat, quotes and panels
+    source: "${src}"
+    body:
+      cols:
+        - numbered: [The first point, "The second point, ==highlighted==", The third point]
+          weight: 1.1
+        - rows:
+            - {bubble: "Is my idea good?", who: User}
+            - {bubble: "Absolutely, it is brilliant!", who: Assistant, user: false, tag: flattery}
+          gap: 0.2
+        - panel: gray
+          items:
+            - {quote: "A good example teaches more than a long manual.", by: "Anonymous", size: 18}
+    takeaway: "Bubbles: grey for the user, warm for the assistant"
+    speech: A numbered list, chat bubbles and a quote on a panel.
+
+  - content: Tables and equations
+    source: "${src}"
+    body:
+      cols:
+        widths: [1.3, 1]
+        items:
+          - rows:
+              - table:
+                  - [Model, Accuracy, Time]
+                  - [Baseline, "71 %", "1.0 h"]
+                  - [Ours, {text: "84 %", color: accent}, "1.4 h"]
+                  - [Ours + data, "86 %", "2.1 h"]
+                widths: [2, 1, 1]
+              - table:
+                  - [Style, Look]
+                  - [zebra, "filled header, bands"]
+                  - [lines, rules only]
+                style: lines
+                widths: [1, 2]
+          - rows:
+              - equation: '\mathrm{MAE} = \frac{1}{n}\sum_{i=1}^{n} |y_i - \hat{y}_i|'
+                size: 24
+                height: 1.4
+              - text: "Inline equations show their text fallback outside PowerPoint: $e^{i\\pi}+1=0$"
+    takeaway: "Equations: editable in PowerPoint, a picture elsewhere"
+    speech: Tables and native Office equations written in LaTeX.
+
+  - content: Pictures and sliders
+    source: "${src}"
+    body:
+      cols:
+        widths: [1.1, 0.8, 1.2]
+        items:
+          - {image: "${picture}", caption: A picture with a caption}
+          - {placeholder: screenshot to come}
+          - mixer:
+              - {label: flattery, value: 0.8, ghost: 0.3, color: warm}
+              - {label: honesty, value: 0.4}
+              - {label: humour, value: 0.6}
+            caption: "Illustration: a mixing desk"
+    takeaway: Pictures keep their aspect ratio; mixers show traits as sliders
+    speech: A picture with a caption, a placeholder and a mixer.
+
+  - section: A section divider
+    number: 2
+    subtitle: Sections split long talks
+    speech: A section slide.
+
+  - content: Layout and drawing
+    body:
+      - cols:
+          - {card: rows / cols / grid, body: split the box by weight or fixed size, tone: gray}
+          - {arrow: right, label: arrow, width: 2, pad: [0.2, 0]}
+          - {card: stack / panel, body: layers and plates with content, tone: gray}
+          - {arrow: right, pad: [0.2, 0]}
+          - {card: "at: [x, y, w, h]", body: free placement in inches, tone: gray}
+        widths: [3, 1, 3, 1, 3]
+        height: 1.3
+      - {rule: rule, height: 0.3}
+      - grid:
+          - {text: "**text** — markup"}
+          - {text: "**line** — [x1, y1, x2, y2]"}
+          - {text: "**spacer** — empty space"}
+          - {text: "**blocks.py** — your own blocks"}
+        columns: 2
+    speech: Containers, arrows, rules and the grid.
+
+  - references:
+      - "Author, A., & Author, B. (2025). *Paper title.* Venue. https://example.org"
+      - "Another, C. (2024). *A book title.* Publisher."
+
+  - closing:
+    subtitle: Questions?

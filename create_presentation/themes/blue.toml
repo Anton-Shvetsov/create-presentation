@@ -1,0 +1,78 @@
+# The classroom-talk style: white slides, one blue accent, a warm orange for "unwanted"
+# things, a closing line on every slide and a three-slot page indicator.
+# Every key and its default: create_presentation/theme.py (DEFAULTS) and docs/themes.md.
+name = "blue"
+description = "White, one blue accent and a warm orange; Avenir Next on macOS, Segoe UI on Windows"
+
+[slide]
+width = 13.333      # inches, 16:9
+height = 7.5
+
+[fonts]             # fallback for platforms without their own table below
+regular = "Arial"
+bold = ""           # empty = synthetic bold
+files = []          # font *file names*, looked up in the machine's font folders
+
+[fonts.macos]
+regular = "Avenir Next"
+bold = "Avenir Next Demi Bold"
+files = ["Avenir Next.ttc"]     # headless LibreOffice on macOS needs the file handed over
+
+[fonts.windows]
+regular = "Segoe UI"
+bold = "Segoe UI Semibold"
+
+[fonts.linux]
+regular = "DejaVu Sans"
+bold = ""
+
+[colors]
+background = "FFFFFF"
+title = "006CDC"
+accent = "006CDC"
+warm = "D9480F"
+body = "1A1A19"
+muted = "6A6A6A"
+light = "9A9A9A"
+rule = "D6D6D6"
+box = "E8F1FC"
+box_warm = "FDEBE3"
+box_gray = "F1F1F1"
+panel = "F7F8FA"
+panel_line = "E3E6EB"
+rail = "DCDCDC"
+page_inactive = "B7B7B7"
+on_accent = "FFFFFF"
+table_header = "006CDC"
+table_row = "E8F1FC"
+table_row_alt = "FFFFFF"
+
+[grid]              # inches
+margin_x = 0.60
+title_y = 0.38
+title_h = 1.15
+body_top = 1.75
+body_bottom = 5.70
+takeaway_y = 5.95
+source_y = 6.82
+gap = 0.30
+
+[sizes]             # points
+title = 30
+title_slide = 44
+subtitle = 22
+meta = 13
+section = 40
+body = 16
+takeaway = 19
+source = 10
+caption = 11
+references = 15
+
+[chrome]
+logo = ""           # path relative to this file, or set per deck: Deck(logo="assets/logo.png")
+logo_height = 0.62
+logo_title_height = 0.80
+page = "blocks"     # blocks | number | none
+title_bar = true
+source_prefix = true

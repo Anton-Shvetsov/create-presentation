@@ -1,0 +1,28 @@
+# A dark variant of "blue": same grid and elements, light text on a dark background.
+name = "night"
+description = "Dark background, light text, sky-blue and coral accents; plain page numbers"
+extends = "blue"
+
+[colors]
+background = "14181F"
+title = "7CB8FF"
+accent = "5AA9FF"
+warm = "FF8A5C"
+body = "E8EAED"
+muted = "A4ABB6"
+light = "6F7785"
+rule = "3A414D"
+box = "1E2A3A"
+box_warm = "3A2620"
+box_gray = "222832"
+panel = "1B2029"
+panel_line = "2E3542"
+rail = "3A414D"
+page_inactive = "5B6270"
+on_accent = "0B0E13"
+table_header = "5AA9FF"
+table_row = "1E2A3A"
+table_row_alt = "14181F"
+
+[chrome]
+page = "number"

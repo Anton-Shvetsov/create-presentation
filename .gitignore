@@ -1,0 +1,12 @@
+# private interpreter created by bootstrap.sh / bootstrap.ps1
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+dist/
+.DS_Store
+# example output
+examples/*/out/
+# machine-specific settings
+create-presentation.toml

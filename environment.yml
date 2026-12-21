@@ -1,0 +1,12 @@
+# conda env create -f environment.yml && conda activate presentation && pip install -e .
+name: presentation
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pillow
+  - pyyaml
+  - python-pptx
+  - matplotlib
+  - poppler
+  - pip

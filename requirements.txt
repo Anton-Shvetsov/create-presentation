@@ -1,0 +1,8 @@
+# Python packages; external tools (LibreOffice, Poppler) are listed in README.md.
+python-pptx>=1.0
+Pillow>=10
+PyYAML>=6
+# optional: pictures of equations for LibreOffice/PDF (pip install -e ".[math]")
+matplotlib>=3.7
+# optional: PNG previews without Poppler
+# pypdfium2>=4
